@@ -1,0 +1,30 @@
+{
+  "name": "transfer_call_support",
+  "key": "transfer_call",
+  "description": "Transfer the call to a human specialist. Use only AFTER raise_ticket has returned a ticket number and you have read it to the caller.",
+  "pre_call_message": {
+    "en": "I am connecting you to a specialist now.",
+    "hi": "मैं आपको specialist से connect कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "call_sid": {
+        "type": "string",
+        "description": "unique call id"
+      }
+    },
+    "required": [
+      "call_sid"
+    ]
+  },
+  "value": {
+    "method": "POST",
+    "url": null,
+    "api_token": null,
+    "param": {
+      "call_transfer_number": "<support desk number, set in .env, not committed>",
+      "call_sid": "%(call_sid)s"
+    }
+  }
+}
