@@ -42,7 +42,7 @@ S.append(("CALL FLOW", "One happy path, three ways it can go",
   + table([["Warranty expired or water / physical damage", "Says why once. No booking. Offers a ticket."], ["Replacement already open (409)", "Reads the open number and pickup. Books nothing new."],
            ["Damaged on arrival, wrong item, refund, angry", "raise_ticket, reads the TKT number, transfers to a person."]], ["Edge case", "Agent"])))
 S.append(("UNDER THE HOOD", "Speech in, checked action out",
-  flow([("Caller", ""), ("STT: Deepgram Nova-3<br><small>backup: Sarvam Saaras</small>", "t"), ("LLM: gpt-4.1-mini<br><small>backup: OpenAI route</small>", "t"), ("TTS: Sarvam Bulbul<br><small>backup: ElevenLabs</small>", "t"), ("Caller", "")])
+  flow([("Caller", ""), ("STT: Deepgram Nova-3<br><small>backup: Sarvam Saaras</small>", "t"), ("LLM: gpt-4.1<br><small>backup: OpenAI route</small>", "t"), ("TTS: ElevenLabs v4 Turbo<br><small>backup: Sarvam Bulbul</small>", "t"), ("Caller", "")])
   + flow([("LLM", ""), ("6 custom tools", "y"), ("Mesa sandbox API (mock orders)", "y")]) + flow([("Escalation", ""), ("raise_ticket", "t"), ("Transfer Call to a human", "y")])
   + '<p class="lead">Built on Bolna. Each tool speaks a filler line while it runs. The API’s own message is what the agent says, so dates and IDs are not made up. Backup providers are configured; a provider outage has not been simulated.</p>'))
 rows = [[c["id"], c["name"], status(c["id"])] for c in SC]

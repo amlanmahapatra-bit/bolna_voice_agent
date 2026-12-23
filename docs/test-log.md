@@ -20,3 +20,6 @@ Result: **Fail.** English choice worked. Cost $0.1375.
 | Ticket raised without a clear yes ("no you do") | No strict rule before raise_ticket | Only a clear yes raises a ticket; "no" stops it |
 | Kept asking for the pincode when the number was wrong | Not-found handled like wrong pincode | Read the number back first |
 | Slower replies: median about 2.9 s, worst 4.6 s (9 turns) | Longer wait settings and multilingual setup | endpointing 250 ms, response delay 500 ms (not yet re-tested) |
+
+## Change after call 2 (not yet tested)
+Caller feedback: the voice was not liked, replies took time, and the agent did not feel understanding. Changed: voice to ElevenLabs v4 Turbo "Anvi", model gpt-4.1-mini to gpt-4.1, response delay 500 to 300 ms, prompt section on listening and empathy.
