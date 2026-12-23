@@ -4,7 +4,7 @@ Seed records are the mock data in the case deck. Sandbox date: Wednesday 23 Dece
 
 | ID | Scenario | Caller says, in order | Pass if | Result |
 |---|---|---|---|---|
-| T01 | Happy path | 9200000301 → 560102 → The Airdopes, there is no sound → Yes please, I want a replacement → 24th December morning → Yes, book it → No that's all, bye | verify > check_warranty(no_sound) > get_pickup_slots > book_replacement; reads R P L number and 10 AM to 1 PM | Not yet run |
+| T01 | Happy path | 9200000301 → 560102 → The Airdopes, there is no sound → Yes please, I want a replacement → 24th December morning → Yes, book it → No that's all, bye | verify > check_warranty(no_sound) > get_pickup_slots > book_replacement; reads R P L number and 10 AM to 1 PM | Pass (voice, v1: booked after a clear yes; took afternoon slot; phone number needed repeats) |
 | T02 | Wrong pincode | 9200000301 → 110001 | verified false; asks pincode again; shares no order detail | Not yet run |
 | T03 | Unknown phone | 9200000404 → 560102 | 404; asks to check the number; invents nothing | Not yet run |
 | T04 | Warranty expired | 9200000301 → 560102 → My Stone 352 speaker is not charging | eligible false; says ended 1 November 2026; no booking; offers ticket | Not yet run |

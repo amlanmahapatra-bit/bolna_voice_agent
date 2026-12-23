@@ -1,1 +1,10 @@
-{"demo_link": "", "recording_link": "", "latency_median": "", "latency_worst": "", "cost_per_call": "", "results": {}}
+{
+ "demo_link": "",
+ "recording_link": "",
+ "latency_median": "about 2.0 s (8 turns, 1 call, before tuning)",
+ "latency_worst": "about 4.2 s",
+ "cost_per_call": "$0.165 for a 2.8-minute web call (about ₹15 at an assumed ₹90 per dollar)",
+ "results": {
+  "T01": "Pass (voice, v1: booked after a clear yes; took afternoon slot; phone number needed repeats)"
+ }
+}
