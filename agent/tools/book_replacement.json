@@ -1,7 +1,10 @@
 {
   "name": "book_replacement",
   "description": "Call ONLY after the caller picked a date and slot from get_pickup_slots, you read back product, issue, date and slot, and the caller then said a clear yes. 'Maybe', 'let me think', silence or a question is NOT yes. Call once only.",
-  "pre_call_message": "Perfect. I am booking your replacement now.",
+  "pre_call_message": {
+    "en": "Perfect, I'm booking that for you now.",
+    "hi": "बढ़िया, मैं अभी replacement book कर रही हूँ।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

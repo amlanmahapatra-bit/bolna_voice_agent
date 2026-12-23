@@ -1,7 +1,10 @@
 {
   "name": "check_warranty",
   "description": "Call after verification, once the caller has said which order is faulty and what is wrong. Says whether a free replacement is possible. Never offer a replacement unless eligible is true.",
-  "pre_call_message": "Let me check your warranty.",
+  "pre_call_message": {
+    "en": "Sure, let me quickly check your warranty.",
+    "hi": "एक second, मैं warranty check करती हूँ।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

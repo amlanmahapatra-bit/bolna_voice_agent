@@ -31,7 +31,7 @@ S.append(("WHY VOICE AI, WHY NOW", "The agent does the whole job, not just the g
   table([["Verify phone + pincode", "Looks up, asks again if wrong", "Live tool call"], ["Check warranty and issue", "Maps plain words to 6 fault types", "Live tool call"],
          ["Offer pickup slots", "Only slots the courier really has", "Live tool call"], ["Book the replacement", "Only after a clear yes", "Live tool call"],
          ["Refund, damage, anger", "Raises a ticket, hands to a person", "Ticket + transfer"]], ["Job", "What the agent does", "How"])
-  + '<p class="lead">Callers already talk in Hinglish on the phone. Streaming speech models and fast small LLMs now make that usable, at a few rupees a minute. No queue, no hold music, open all night.</p>'))
+  + '<p class="lead">Callers choose English or Hindi at the start of the call. Streaming speech models and fast small LLMs now make that usable, at a few rupees a minute. No queue, no hold music, open all night.</p>'))
 S.append(("LIVE DEMO", "Call it yourself",
   cards([("Web call", link(R["demo_link"], "Talk to Riya")), ("60-second recording", link(R["recording_link"], "Listen to a full call")),
          ("Try this", "Phone <b>9200000301</b>, pincode <b>560102</b>. “My Airdopes have no sound.” Pick 24 December, morning. Say yes.")])

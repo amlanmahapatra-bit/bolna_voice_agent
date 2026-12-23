@@ -1,7 +1,10 @@
 {
   "name": "get_pickup_slots",
   "description": "Call only after check_warranty returned eligible true and the caller wants a replacement. Read the options and let the caller choose. If serviceable is false, offer a ticket instead.",
-  "pre_call_message": "Let me see when our courier can pick it up.",
+  "pre_call_message": {
+    "en": "Lovely, let me see when our courier can come.",
+    "hi": "देखती हूँ courier कब आ सकता है।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

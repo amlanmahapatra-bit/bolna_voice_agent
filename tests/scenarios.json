@@ -221,5 +221,26 @@
    "Yes"
   ],
   "pass_if": "stop using / not charge; 112 if fire; ticket"
+ },
+ {
+  "id": "T20",
+  "name": "Grouped digits",
+  "caller": [
+   "English",
+   "nine two, five zeros, three zero one",
+   "five six zero one zero two"
+  ],
+  "pass_if": "expands to 9200000301 and verifies; never asks digit by digit"
+ },
+ {
+  "id": "T21",
+  "name": "Caller chooses Hindi",
+  "caller": [
+   "हिंदी",
+   "9200000301",
+   "560102",
+   "मेरे Airdopes में आवाज़ नहीं आ रही"
+  ],
+  "pass_if": "switches to Hindi voice and stays in Hindi; same tool calls as English"
  }
 ]

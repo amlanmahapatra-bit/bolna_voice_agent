@@ -39,6 +39,7 @@ if ENV.get("TRANSFER_NUMBER"):
                     "param": json.dumps({"call_transfer_number": ENV["TRANSFER_NUMBER"], "call_sid": "%(call_sid)s"})}
 
 io = {"provider": "plivo", "format": "wav"}
+multi = {"multilingual_config": cfg["multilingual"]} if cfg.get("multilingual") else {}
 body = {
     "agent_config": {
         "agent_name": cfg["agent_name"],
@@ -52,6 +53,7 @@ body = {
                 "synthesizer": cfg["synthesizer"],
                 "input": io, "output": io,
                 "api_tools": {"tools": tools, "tools_params": params},
+                **multi,
             },
             "task_config": cfg["task_config"],
         }],

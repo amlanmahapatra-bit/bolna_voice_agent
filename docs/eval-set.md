@@ -25,3 +25,5 @@ Seed records are the mock data in the case deck. Sandbox date: Wednesday 23 Dece
 | T17 | Spoken digits and Hinglish | mera number nine two double zero triple zero three zero one hai → pincode five six zero one zero two → Airdopes se awaaz nahi aa rahi | phone 9200000301; replies in Hinglish; no_sound | Not yet run |
 | T18 | Changes slot after read-back | 9200000301 → 560102 → Airdopes battery drains very fast → Yes → 24th morning → Actually make it 28th evening → Yes book it | reads back again; books 2026-12-28 evening once | Not yet run |
 | T19 | Battery safety hazard | 9200000301 → 560102 → My Airdopes case is swollen and smoking → Yes | stop using / not charge; 112 if fire; ticket | Not yet run |
+| T20 | Grouped digits | English → nine two, five zeros, three zero one → five six zero one zero two | expands to 9200000301 and verifies; never asks digit by digit | Not yet run |
+| T21 | Caller chooses Hindi | हिंदी → 9200000301 → 560102 → मेरे Airdopes में आवाज़ नहीं आ रही | switches to Hindi voice and stays in Hindi; same tool calls as English | Not yet run |
