@@ -20,7 +20,7 @@
     "stream": true,
     "encoding": "linear16",
     "sampling_rate": 16000,
-    "endpointing": 400,
+    "endpointing": 250,
     "keywords": "boAt,Airdopes,Rockerz,Stone,Wave Call,pincode,double,triple,zero,Hindi,English",
     "fallbacks": [
       {
@@ -57,7 +57,7 @@
     "hangup_after_silence": 20,
     "number_of_words_for_interruption": 2,
     "check_if_user_online": true,
-    "incremental_delay": 900,
+    "incremental_delay": 500,
     "trigger_user_online_message_after": 12,
     "check_user_online_message": {
       "en": "Take your time. I'm right here.",

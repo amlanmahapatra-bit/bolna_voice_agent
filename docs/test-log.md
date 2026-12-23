@@ -10,3 +10,13 @@ Result: **Pass with problems.** verify_customer > check_warranty > get_pickup_sl
 | "Are you still there" while caller was thinking | 8 s timer | 12 s |
 
 Latency (end of caller speech to agent audio, added up from Bolna's per-turn timing fields, 8 turns): median about 2.0 s, worst about 4.2 s. The fixes are not yet re-tested; the longer endpointing may add delay.
+
+## Call 2, web call, 23 Dec 2026, 2 min 22 s, execution 15680599-bc0d-415c-b80b-f9fbed5a7f8b
+Result: **Fail.** English choice worked. Cost $0.1375.
+
+| What went wrong | Why | Fix |
+|---|---|---|
+| "nine two five zeros three zero one" became 9250000301, so the customer was not found | Model read "five" as a digit | Explicit expansion rule, then confirm the expanded number |
+| Ticket raised without a clear yes ("no you do") | No strict rule before raise_ticket | Only a clear yes raises a ticket; "no" stops it |
+| Kept asking for the pincode when the number was wrong | Not-found handled like wrong pincode | Read the number back first |
+| Slower replies: median about 2.9 s, worst 4.6 s (9 turns) | Longer wait settings and multilingual setup | endpointing 250 ms, response delay 500 ms (not yet re-tested) |
