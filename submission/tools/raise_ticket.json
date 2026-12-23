@@ -1,0 +1,48 @@
+{
+  "name": "raise_ticket",
+  "description": "Call before any transfer to a human, or when you cannot solve the problem: damaged on arrival, wrong item, refund, angry caller, asks for a person, not covered or expired, no pickup at pincode, repeated system error. First say a one-line summary and get the caller's yes. Exception: for an angry caller or a safety danger, call it at once without asking for a yes.",
+  "pre_call_message": {
+    "en": "I completely understand. I'm raising this with a specialist right away.",
+    "hi": "मैं समझ सकती हूँ। मैं तुरंत specialist के लिए ticket बना रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "description": "Caller's 10-digit mobile number."
+      },
+      "reason": {
+        "type": "string",
+        "description": "Exactly one of: damaged_on_arrival, wrong_item, refund_request, angry_customer, other."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two sentences: what the caller said and what was tried."
+      },
+      "order_id": {
+        "type": "string",
+        "description": "Order ID if known. Send an empty string if not known."
+      }
+    },
+    "required": [
+      "phone",
+      "reason",
+      "summary",
+      "order_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "phone": "%(phone)s",
+      "reason": "%(reason)s",
+      "summary": "%(summary)s",
+      "order_id": "%(order_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/tickets",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {}
+  }
+}

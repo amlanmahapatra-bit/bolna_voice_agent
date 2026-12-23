@@ -44,3 +44,14 @@ Same prompt, tool files and LLM (gpt-4.1, via OpenRouter) as the live agent, aga
 | 2 | Expired warranty still not checked | Same | Stronger rule with an example |
 | 3 | 21 of 23 passed | Angry caller got no ticket; no transfer call on damaged-on-arrival | Angry caller: ticket at once; transfer must be a tool call |
 | Re-run of the 2 | Angry 2 of 2; damaged-on-arrival transfer 1 of 2 | Transfer call is not reliable there | Open. Ticket and callback time are still given |
+
+## Call 4 (public page) and final changes, 23 Dec 2026
+Call 4, 2 min 49 s: **Pass with problems.** Verified, warranty checked, earliest slot offered, booked after "okay sure". Latency median about 1.9 s, worst 3.8 s (7 turns).
+
+| What went wrong | Fix |
+|---|---|
+| Agent said an SMS would be sent; no tool says that | Never promise any message |
+| Call did not end after "thank you" | Hang-up prompt added; silence limit 25 s |
+| Replies could be faster | Response delay 200 ms, smaller voice buffer |
+
+Then a text re-run on the final version: 17 of 23 cases ran before the test key hit its limit (T01 to T14). Two faults found (refund: transfer not called; angry caller: ticket raised twice) and fixed in the prompt, not re-run. T15 to T21 last passed on the previous version. **The auto hang-up and the new delays have not been tested on a call.**

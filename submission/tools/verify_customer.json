@@ -1,0 +1,36 @@
+{
+  "name": "verify_customer",
+  "description": "Call this first, as soon as the caller has given BOTH their mobile number and delivery pincode. Returns name and orders only if they match. If verified is false, ask for the pincode again. Never share order details before verified is true.",
+  "pre_call_message": {
+    "en": "Thank you! Give me just a second to pull up your orders.",
+    "hi": "धन्यवाद जी, एक second, मैं आपके orders देख रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "description": "Caller's 10-digit mobile number, digits only, e.g. 9200000301. 'double zero' means 00, 'triple zero' means 000."
+      },
+      "pincode": {
+        "type": "string",
+        "description": "6-digit delivery pincode, digits only, e.g. 560102."
+      }
+    },
+    "required": [
+      "phone",
+      "pincode"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "phone": "%(phone)s",
+      "pincode": "%(pincode)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/customers",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {}
+  }
+}

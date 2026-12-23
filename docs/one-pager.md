@@ -9,6 +9,7 @@
 |---|---|---|---|
 | 1, standard stack | Pass with problems | 2.0 s / 4.2 s | $0.165, 2.8 min |
 | 2, standard stack | Fail | 2.9 s / 4.6 s | $0.14, 2.4 min |
+| 4, premium stack, public page | Pass with problems | 1.9 s / 3.8 s | $0.32, 2.8 min |
 | 3, premium stack | Pass with problems | 1.7 s / 5.1 s | $0.41, 3.6 min |
 
 Delay is end of caller speech to agent audio, added up from Bolna's per-turn timing fields. Small sample. Tool API time was 0.2 to 0.5 s.
@@ -27,5 +28,6 @@ About 14,000 warranty calls a month. At list rate with 30% still reaching a huma
 - Guardrails are in the prompt only; the API does not enforce the confirmation.
 - Phone + pincode is weak proof; add an OTP before real use.
 - Words spoken over a "please wait" line can be lost.
-- Transfer works only on a phone call and is not yet tested.
+- Live transfer is not enabled: it needs a phone line and number. The agent raises a ticket with a callback time.
+- No Telegram or email message: the case sandbox has no notify endpoint.
 - Provider fallbacks are configured but an outage has not been simulated.

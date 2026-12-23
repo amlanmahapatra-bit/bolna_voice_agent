@@ -53,11 +53,11 @@
   },
   "task_config": {
     "call_terminate": 420,
-    "hangup_after_silence": 10,
+    "hangup_after_silence": 25,
     "number_of_words_for_interruption": 2,
     "check_if_user_online": true,
     "incremental_delay": 200,
-    "trigger_user_online_message_after": 7,
+    "trigger_user_online_message_after": 9,
     "check_user_online_message": {
       "en": "Take your time. I'm right here.",
       "hi": "आराम से, मैं यहीं हूँ।"
@@ -67,7 +67,7 @@
       "hi": "Bye, अपना ध्यान रखिए!"
     },
     "hangup_after_LLMCall": true,
-    "call_cancellation_prompt": "Decide whether the call is finished. It IS finished only when the caller's latest message closes the conversation (thank you, thanks, bye, no that's all, nothing else, धन्यवाद, शुक्रिया, बस इतना ही) AND they have no open question or request, no booking is waiting for their yes, and no ticket or transfer is half done. It is NOT finished if they say thanks and then ask for something, or if the agent has just asked them a question they have not answered. When in doubt, it is not finished."
+    "call_cancellation_prompt": "Decide whether the call is finished. It IS finished only when the caller's latest message closes the conversation (thank you, thanks, bye, no that's all, nothing else, धन्यवाद, शुक्रिया, बस इतना ही) AND they have no open question or request, no lookup, booking, ticket or transfer is in progress, and they are not still deciding. If they declined or will call back and then said bye or thank you, it IS finished. It is NOT finished if they say thanks and then ask for something, or if the agent has just asked them a question they have not answered. When in doubt, it is not finished."
   },
   "multilingual": {
     "enabled": true,

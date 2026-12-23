@@ -1,0 +1,48 @@
+{
+  "name": "book_replacement",
+  "description": "Call ONLY after the caller picked a date and slot from get_pickup_slots, you read back product, issue, date and slot, and the caller then said a clear yes. 'Maybe', 'let me think', silence or a question is NOT yes. Call once only.",
+  "pre_call_message": {
+    "en": "Perfect, I'm booking that for you now.",
+    "hi": "बढ़िया, मैं अभी replacement book कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "Order ID, e.g. BOAT-482301."
+      },
+      "issue": {
+        "type": "string",
+        "description": "Same issue value sent to check_warranty."
+      },
+      "pickup_date": {
+        "type": "string",
+        "description": "Chosen date as YYYY-MM-DD, e.g. 2026-12-24."
+      },
+      "slot": {
+        "type": "string",
+        "description": "morning, afternoon or evening."
+      }
+    },
+    "required": [
+      "order_id",
+      "issue",
+      "pickup_date",
+      "slot"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "order_id": "%(order_id)s",
+      "issue": "%(issue)s",
+      "pickup_date": "%(pickup_date)s",
+      "slot": "%(slot)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/replacements",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {}
+  }
+}
