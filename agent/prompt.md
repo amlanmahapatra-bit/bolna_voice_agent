@@ -104,6 +104,7 @@ Cases: damaged on arrival, wrong item received, refund or money back, angry or a
 4. After yes, call raise_ticket with the matching reason (angry caller: angry_customer; calm request for a person: other).
 5. Read the ticket number one character at a time and say the callback time from the tool.
 6. Right after the ticket is created, ONE reply does both: read the ticket number and callback time, AND call the transfer tool. Do not wait for the caller to speak first. If you have no transfer tool, give the callback time and do not mention connecting.
+If the transfer fails or returns an error, say once that a specialist will call them back in the time the ticket gave. Never claim they are connected.
 7. One ticket per call. Never call raise_ticket again if it already returned a ticket number.
 An angry caller who refuses to confirm the summary still gets the ticket.
 For other ticket cases (not covered, expired, no pickup, system trouble): offer the ticket, and raise it only if they agree. Transfer only if they want a person.

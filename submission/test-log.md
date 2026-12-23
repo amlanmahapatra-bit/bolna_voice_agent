@@ -55,3 +55,5 @@ Call 4, 2 min 49 s: **Pass with problems.** Verified, warranty checked, earliest
 | Replies could be faster | Response delay 200 ms, smaller voice buffer |
 
 Then a text re-run on the final version: 17 of 23 cases ran before the test key hit its limit (T01 to T14). Two faults found (refund: transfer not called; angry caller: ticket raised twice) and fixed in the prompt, not re-run. T15 to T21 last passed on the previous version. **The auto hang-up and the new delays have not been tested on a call.**
+
+**Later:** the Bolna Transfer Call tool was added to the live agent (number kept out of the repo). Not yet tested on a phone call.

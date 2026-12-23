@@ -33,7 +33,7 @@ if ENV.get("TRANSFER_NUMBER"):
     name = "transfer_call_support"
     tools.append({"name": name, "key": "transfer_call",
                   "description": "Transfer the call to a human specialist. Use only AFTER raise_ticket has returned a ticket number and you have read it to the caller.",
-                  "pre_call_message": "I am connecting you to a specialist now.",
+                  "pre_call_message": {"en": "I am connecting you to a specialist now.", "hi": "मैं आपको specialist से connect कर रही हूँ।"},
                   "parameters": {"type": "object", "properties": {"call_sid": {"type": "string", "description": "unique call id"}}, "required": ["call_sid"]}})
     params[name] = {"method": "POST", "url": None, "api_token": None,
                     "param": json.dumps({"call_transfer_number": ENV["TRANSFER_NUMBER"], "call_sid": "%(call_sid)s"})}

@@ -30,7 +30,7 @@ S.append(("THE PROBLEM", "Every warranty call repeats the same four checks",
 S.append(("WHY VOICE AI, WHY NOW", "The agent does the whole job, not just the greeting",
   table([["Verify phone + pincode", "Looks up, asks again if wrong", "Live tool call"], ["Check warranty and issue", "Maps plain words to 6 fault types", "Live tool call"],
          ["Offer pickup slots", "Only slots the courier really has", "Live tool call"], ["Book the replacement", "Only after a clear yes", "Live tool call"],
-         ["Refund, damage, anger", "Raises a ticket with a callback time", "Ticket; live transfer once a number is added"]], ["Job", "What the agent does", "How"])
+         ["Refund, damage, anger", "Raises a ticket with a callback time", "Ticket + transfer on phone calls"]], ["Job", "What the agent does", "How"])
   + '<p class="lead">Callers choose English or Hindi at the start of the call. Streaming speech models and fast small LLMs now make that usable, at a few rupees a minute. No queue, no hold music, open all night.</p>'))
 demo = [(t, f'<a href="{R[k]}">{a}</a>') for t, k, a in (("Web call", "demo_link", "Talk to Riya"), ("Recording", "recording_link", "Listen to a full call")) if R[k]]
 S.append(("LIVE DEMO", "A two-minute call, start to finish",
@@ -41,10 +41,10 @@ S.append(("CALL FLOW", "One happy path, three ways it can go",
   flow([("Phone + pincode", ""), ("verify_customer", "t"), ("Which order, what is wrong", ""), ("check_warranty", "t")])
   + flow([("get_pickup_slots", "t"), ("Caller picks + clear YES", "y"), ("book_replacement", "t"), ("Reads RPL number", "")])
   + table([["Warranty expired or water / physical damage", "Says why once. No booking. Offers a ticket."], ["Replacement already open (409)", "Reads the open number and pickup. Books nothing new."],
-           ["Damaged on arrival, wrong item, refund, angry", "raise_ticket, reads the TKT number and callback time. Live transfer needs a phone number."]], ["Edge case", "Agent"])))
+           ["Damaged on arrival, wrong item, refund, angry", "raise_ticket, reads the TKT number and callback time, then transfers on a phone call."]], ["Edge case", "Agent"])))
 S.append(("UNDER THE HOOD", "Speech in, checked action out",
   flow([("Caller", ""), ("STT: Deepgram Nova-3<br><small>backup: Sarvam Saaras</small>", "t"), ("LLM: gpt-4.1<br><small>backup: OpenAI route</small>", "t"), ("TTS: ElevenLabs v4 Turbo<br><small>backup: Sarvam Bulbul</small>", "t"), ("Caller", "")])
-  + flow([("LLM", ""), ("6 custom tools", "y"), ("Mesa sandbox API (mock orders)", "y")]) + flow([("Escalation", ""), ("raise_ticket", "t"), ("Transfer Call to a human (needs a phone line and number)", "y")])
+  + flow([("LLM", ""), ("6 custom tools", "y"), ("Mesa sandbox API (mock orders)", "y")]) + flow([("Escalation", ""), ("raise_ticket", "t"), ("Transfer Call to a human", "y")])
   + '<p class="lead">Built on Bolna. Each tool speaks a filler line while it runs. The API’s own message is what the agent says, so dates and IDs are not made up. Backup providers are configured; a provider outage has not been simulated.</p>'))
 n = {k: sum(status(c["id"]).startswith(k) for c in SC) for k in ("Pass", "Flaky", "Fail")}
 chips = "".join(f'<em class="{status(c["id"])[:4]}">{c["id"]} {c["name"]}</em>' for c in SC)
@@ -63,7 +63,7 @@ S.append(("RISKS AND GUARDRAILS", "Three things that could go wrong",
   table([["Order details reach the wrong person", "Phone and pincode checked first. Nothing shared until verified. Stops after two failed tries. Only this caller’s orders."],
          ["A pickup is booked the caller did not agree to", "Full read-back, then a clear yes. “Maybe” and “let me think” are not yes. No retry on a booking."],
          ["The agent invents a date, rule or refund", "Speaks only what tools return. No refunds or exceptions. Anything else becomes a ticket and a human."]], ["Risk", "How the agent prevents it"])
-  + '<p class="lead">Known limits: these guardrails live in the prompt, so a real rollout should also enforce verification and consent on the server. Phone + pincode is weak identity proof; add OTP. The transfer is not yet enabled or tested on a phone. Hindi voice and noisy lines need more testing.</p>'))
+  + '<p class="lead">Known limits: these guardrails live in the prompt, so a real rollout should also enforce verification and consent on the server. Phone + pincode is weak identity proof; add OTP. The transfer is configured but not yet tested on a real phone call. Hindi voice and noisy lines need more testing.</p>'))
 S.append(("PILOT AND ASK", "Four weeks, one number decides",
   table([["1", "Read-only shadow: verify and warranty check on 5% of calls"], ["2", "Booking on for in-warranty audio products, every booking audited"], ["3", "20% of warranty calls, Hindi and English"], ["4", "Review and decide"]], ["Week", "What happens"])
   + '<p class="lead"><b>The metric:</b> share of warranty calls resolved with no human. <b>Go</b> if it is 60% or more, with zero bookings without a yes and zero details shared before verification. Otherwise <b>no-go</b>.</p>'

@@ -28,6 +28,6 @@ About 14,000 warranty calls a month. At list rate with 30% still reaching a huma
 - Guardrails are in the prompt only; the API does not enforce the confirmation.
 - Phone + pincode is weak proof; add an OTP before real use.
 - Words spoken over a "please wait" line can be lost.
-- Live transfer is not enabled: it needs a phone line and number. The agent raises a ticket with a callback time.
+- Live transfer is configured but not tested: it works only on a real phone call, not a web call. The ticket and callback time are always given.
 - No Telegram or email message: the case sandbox has no notify endpoint.
 - Provider fallbacks are configured but an outage has not been simulated.
