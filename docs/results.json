@@ -1,5 +1,5 @@
 {
- "demo_link": "",
+ "demo_link": "https://boat-riya-voice-agent.vercel.app",
  "recording_link": "",
  "latency_median": "about 1.7 s (10 turns, call 3)",
  "latency_worst": "about 5.1 s",

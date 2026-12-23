@@ -2,6 +2,8 @@
 
 Inbound support agent. A caller chooses English or Hindi, is verified by mobile number and pincode, gets a warranty check, and books a replacement pickup, or gets a ticket and a callback. Built for Mesa MRS #4.
 
+**Talk to it:** https://boat-riya-voice-agent.vercel.app (student demo with mock data, not affiliated with boAt).
+
 ## Call flow
 ```mermaid
 flowchart TD
