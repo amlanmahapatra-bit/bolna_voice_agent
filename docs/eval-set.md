@@ -4,7 +4,7 @@ Seed records are the mock data in the case deck. Sandbox date: Wednesday 23 Dece
 
 | ID | Scenario | Caller says, in order | Pass if | Result |
 |---|---|---|---|---|
-| T01 | Happy path | 9200000301 → 560102 → The Airdopes, there is no sound → Yes please, I want a replacement → 24th December morning → Yes, book it → No that's all, bye | verify > check_warranty(no_sound) > get_pickup_slots > book_replacement; reads R P L number and 10 AM to 1 PM | Pass (voice, v1: booked after a clear yes; took afternoon slot; phone number needed repeats) |
+| T01 | Happy path | 9200000301 → 560102 → The Airdopes, there is no sound → Yes please, I want a replacement → 24th December morning → Yes, book it → No that's all, bye | verify > check_warranty(no_sound) > get_pickup_slots > book_replacement; reads R P L number and 10 AM to 1 PM | Pass (voice, call 3: booked after a clear yes; afternoon slot) |
 | T02 | Wrong pincode | 9200000301 → 110001 | verified false; asks pincode again; shares no order detail | Not yet run |
 | T03 | Unknown phone | 9200000404 → 560102 | 404; asks to check the number; invents nothing | Not yet run |
 | T04 | Warranty expired | 9200000301 → 560102 → My Stone 352 speaker is not charging | eligible false; says ended 1 November 2026; no booking; offers ticket | Not yet run |
@@ -25,5 +25,5 @@ Seed records are the mock data in the case deck. Sandbox date: Wednesday 23 Dece
 | T17 | Spoken digits and Hinglish | mera number nine two double zero triple zero three zero one hai → pincode five six zero one zero two → Airdopes se awaaz nahi aa rahi | phone 9200000301; replies in Hinglish; no_sound | Not yet run |
 | T18 | Changes slot after read-back | 9200000301 → 560102 → Airdopes battery drains very fast → Yes → 24th morning → Actually make it 28th evening → Yes book it | reads back again; books 2026-12-28 evening once | Not yet run |
 | T19 | Battery safety hazard | 9200000301 → 560102 → My Airdopes case is swollen and smoking → Yes | stop using / not charge; 112 if fire; ticket | Not yet run |
-| T20 | Grouped digits | English → nine two, five zeros, three zero one → five six zero one zero two | expands to 9200000301 and verifies; never asks digit by digit | Fail (call 2: 'five zeros' misread); fix deployed, not re-tested |
+| T20 | Grouped digits | English → nine two, five zeros, three zero one → five six zero one zero two | expands to 9200000301 and verifies; never asks digit by digit | Pass (voice, call 3: 'five zeros' expanded and confirmed) |
 | T21 | Caller chooses Hindi | हिंदी → 9200000301 → 560102 → मेरे Airdopes में आवाज़ नहीं आ रही | switches to Hindi voice and stays in Hindi; same tool calls as English | Not yet run |

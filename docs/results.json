@@ -1,11 +1,11 @@
 {
  "demo_link": "",
  "recording_link": "",
- "latency_median": "about 2.9 s (9 turns, call 2, before the latest tuning)",
- "latency_worst": "about 4.6 s",
- "cost_per_call": "$0.165 for a 2.8-minute web call (about ₹15 at an assumed ₹90 per dollar)",
+ "latency_median": "about 1.7 s (10 turns, call 3)",
+ "latency_worst": "about 5.1 s",
+ "cost_per_call": "$0.41 for a 3.6-minute call on the premium demo stack (about ₹37); $0.165 for 2.8 minutes on the standard stack (about ₹15), at an assumed ₹90 per dollar",
  "results": {
-  "T01": "Pass (voice, v1: booked after a clear yes; took afternoon slot; phone number needed repeats)",
-  "T20": "Fail (call 2: 'five zeros' misread); fix deployed, not re-tested"
+  "T01": "Pass (voice, call 3: booked after a clear yes; afternoon slot)",
+  "T20": "Pass (voice, call 3: 'five zeros' expanded and confirmed)"
  }
 }

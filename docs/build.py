@@ -55,7 +55,7 @@ S.append(("BUSINESS CASE", "Thin saving at list price, strong at volume price",
          ["Monthly cost today (14,000 calls)", "₹4.48 lakh", "₹4.48 lakh"], ["With agent: all calls on AI + 30% also reach a human", "₹4.05 lakh", "₹2.32 lakh"],
          ["<b>Monthly saving</b>", "<b>₹0.43 lakh</b>", "<b>₹2.16 lakh</b>"], ["Payback on ₹3 lakh setup (estimate)", "about 7 months", "under 2 months"]],
         ["", "List price", "Volume price"])
-  + f'<p class="lead">Measured cost of one test call: <b>{R["cost_per_call"] or "added after the first calls"}</b>. The deal depends on containment and on the per-minute rate, so the pilot measures both.</p>'
+  + f'<p class="lead">Measured cost of one test call: <b>{R["cost_per_call"] or "added after the first calls"}</b>. The deal depends on containment and on the per-minute rate, so the pilot measures both. The demo\'s premium voice and larger model cost about twice the standard stack; the table uses the standard rate.</p>'
   + '<p class="src">¹ bolna.ai/pricing, Standard models. ² Bolna enterprise rates of ₹1.75–2 quoted by a Bolna co-founder to Inc42. Volumes, handle times, containment (70%) and setup cost are estimates.</p>'))
 S.append(("RISKS AND GUARDRAILS", "Three things that could go wrong",
   table([["Order details reach the wrong person", "Phone and pincode checked first. Nothing shared until verified. Stops after two failed tries. Only this caller’s orders."],

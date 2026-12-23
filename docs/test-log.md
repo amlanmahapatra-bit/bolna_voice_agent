@@ -23,3 +23,14 @@ Result: **Fail.** English choice worked. Cost $0.1375.
 
 ## Change after call 2 (not yet tested)
 Caller feedback: the voice was not liked, replies took time, and the agent did not feel understanding. Changed: voice to ElevenLabs v4 Turbo "Anvi", model gpt-4.1-mini to gpt-4.1, response delay 500 to 300 ms, prompt section on listening and empathy.
+
+## Call 3, web call, 23 Dec 2026, 3 min 34 s, execution f51aa914-0dea-4b1b-8a73-deff0439f192
+Result: **Pass with problems.** Grouped digits read back and confirmed, verified, warranty checked, booked after a clear yes. Latency median about 1.7 s, worst 5.1 s (10 turns). Cost $0.41.
+
+| What went wrong | Fix (not yet re-tested) |
+|---|---|
+| "I can't hear you" at the start was taken as a product fault | Treat it as a line problem and repeat the greeting |
+| "I want my money back", said during a filler line, was never answered | Refunds answered whenever mentioned (words spoken over a filler can still be lost: known limit) |
+| "As early as possible" got a list of slots | Offer the single earliest slot |
+| Asked permission to check warranty | Check straight away |
+| Cost 2.5 times the first call | Premium voice and larger model; standard stack stays the production plan |
