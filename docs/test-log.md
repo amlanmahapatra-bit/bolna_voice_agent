@@ -34,3 +34,13 @@ Result: **Pass with problems.** Grouped digits read back and confirmed, verified
 | "As early as possible" got a list of slots | Offer the single earliest slot |
 | Asked permission to check warranty | Check straight away |
 | Cost 2.5 times the first call | Premium voice and larger model; standard stack stays the production plan |
+
+## Text simulation, 23 Dec 2026 (tests/simulate.py)
+Same prompt, tool files and LLM (gpt-4.1, via OpenRouter) as the live agent, against the real sandbox. It does **not** test speech recognition, voice, language switching, latency or a real transfer. Transcripts: tests/transcripts.md.
+
+| Run | Result | Found | Fix |
+|---|---|---|---|
+| 1 | 4 of 23 failed or incomplete | Asked permission before warranty check; said "connecting you" without transfer; angry caller kept being asked for a pincode; hazard script ended before the ticket | Prompt rules; hazard script gets a final "yes" |
+| 2 | Expired warranty still not checked | Same | Stronger rule with an example |
+| 3 | 21 of 23 passed | Angry caller got no ticket; no transfer call on damaged-on-arrival | Angry caller: ticket at once; transfer must be a tool call |
+| Re-run of the 2 | Angry 2 of 2; damaged-on-arrival transfer 1 of 2 | Transfer call is not reliable there | Open. Ticket and callback time are still given |

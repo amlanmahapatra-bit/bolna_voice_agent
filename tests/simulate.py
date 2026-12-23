@@ -64,7 +64,7 @@ def run(sc):
 
 if __name__ == "__main__":
     cases = [c for c in json.loads((ROOT / "tests/scenarios.json").read_text()) if not sys.argv[1:] or c["id"] in sys.argv[1:]]
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(2) as ex:
         out = "\n\n".join(ex.map(run, cases))
     (ROOT / "tests/transcripts.md").write_text(out + "\n")
     print(out)

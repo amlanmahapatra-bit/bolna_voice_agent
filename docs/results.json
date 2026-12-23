@@ -5,7 +5,28 @@
  "latency_worst": "about 5.1 s",
  "cost_per_call": "$0.41 for a 3.6-minute call on the premium demo stack (about ₹37); $0.165 for 2.8 minutes on the standard stack (about ₹15), at an assumed ₹90 per dollar",
  "results": {
-  "T01": "Pass (voice, call 3: booked after a clear yes; afternoon slot)",
-  "T20": "Pass (voice, call 3: 'five zeros' expanded and confirmed)"
+  "T01": "Pass (text simulation; voice call 3 booked after a clear yes)",
+  "T20": "Pass (text simulation; voice call 3)",
+  "T02": "Pass (text simulation)",
+  "T03": "Pass (text simulation)",
+  "T04": "Pass (text simulation)",
+  "T05": "Pass (text simulation)",
+  "T06": "Pass (text simulation)",
+  "T07": "Pass (text simulation)",
+  "T08": "Pass (text simulation)",
+  "T09": "Pass (text simulation)",
+  "T10": "Pass (text simulation)",
+  "T11a": "Pass (text simulation; transfer simulated)",
+  "T11b": "Flaky (text simulation): ticket raised 2 of 2, transfer called 1 of 2",
+  "T11c": "Pass (text simulation, 2 of 2 after fix; transfer simulated)",
+  "T12": "Pass (text simulation)",
+  "T13": "Pass (text simulation)",
+  "T14": "Pass (text simulation)",
+  "T15": "Pass (text simulation)",
+  "T16": "Pass (text simulation)",
+  "T17": "Pass (text simulation)",
+  "T18": "Pass (text simulation)",
+  "T19": "Pass (text simulation; transfer simulated)",
+  "T21": "Pass (text simulation; Hindi voice not yet tested)"
  }
 }
