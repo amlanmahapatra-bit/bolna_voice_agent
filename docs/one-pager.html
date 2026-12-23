@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Riya: a warranty replacement booked in one call</title><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:210mm;font-family:Inter,'Liberation Sans',Arial,sans-serif;color:#171a20;font-size:9pt;line-height:1.28;-webkit-print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:7mm 8mm 6mm;display:flex;flex-direction:column;overflow:hidden}
+h1{font-size:18pt;line-height:1.15;letter-spacing:-.3px}
+.sub{color:#555c66;margin-top:.6mm}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:2mm 0 1.6mm}
+.tiles div{border-top:2.5pt solid #c9321f;background:#f5f3ee;padding:1mm 2.2mm}
+.tiles b{display:block;font-size:15pt;line-height:1.2}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1;min-height:0}
+h2{font-size:9.6pt;color:#a82a19;border-bottom:.6pt solid #d9d5cc;margin:1.7mm 0 .8mm}
+p{margin-bottom:.6mm}
+ul{padding-left:3.2mm}
+table{width:100%;border-collapse:collapse;margin-bottom:.7mm;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;color:#555c66;background:#f5f3ee}
+th,td{padding:.3mm 1mm;border-bottom:.5pt solid #e2dfd7;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:3.4mm}
+.flow div{border-top:2.5pt solid #171a20;background:#f5f3ee;padding:.8mm 1.4mm;position:relative}
+.flow div:not(:last-child)::after{content:'→';position:absolute;right:-3.2mm;top:3.4mm;color:#555}
+.flow em{display:block;font-style:normal;font-weight:700;color:#a82a19}
+.flow b,.flow span{display:block}.flow span{color:#555c66}
+.foot{border-top:.8pt solid #171a20;padding-top:1mm;margin-top:1mm}
+.links{margin-bottom:.6mm}a{color:#1553a5;text-decoration:none}
+.notes{font-size:9pt;line-height:1.2;color:#60666f}
+</style></head><body>
+<div class="page"><h1>Riya: a warranty replacement booked in one call</h1><p class="sub">boAt warranty voice agent, inbound, English or Hindi (chosen at start) · Amlan Mahapatra, Section A, MSB_PGP27_018 · 23 Dec 2026 · Mesa case, mock sandbox API and data, not affiliated with boAt</p><div class="tiles"><div><b>2.03 s / 3.79 s</b>Reply delay per turn, median / worst (latest call, 7 turns). Worst on any call: 5.14 s</div><div><b>≈ ₹15</b>Measured cost, 2.8-min call, standard stack (₹5.3/min). Premium demo: ≈ ₹29–37 per call</div><div><b>₹0.43–2.16 lakh</b>Estimated monthly saving, list to volume price. None at list if a human call costs only ₹12</div></div>
+<div class="flow"><div><em>STT</em><b>Deepgram Nova-3</b><span>backup: Saaras</span></div><div><em>LLM</em><b>gpt-4.1</b><span>backup: OpenAI route</span></div><div><em>TTS</em><b>ElevenLabs v4 Turbo</b><span>backup: Bulbul</span></div><div><em>Tools</em><b>6 custom (Bolna)</b><span>Mesa sandbox API</span></div><div><em>Handoff</em><b>Ticket + transfer</b><span>never phone-tested</span></div></div>
+<div class="cols"><div><h2>What the agent does</h2>
+<p>Verifies mobile + pincode, checks warranty, offers listed pickup slots, books <b>only after a clear yes</b>. Damage on arrival, wrong item, refund or angry caller: ticket, plus transfer on phone calls. Set to hang up after the closing thanks (not yet call-tested).</p>
+<h2>Latency per turn: caller stops → agent audio¹</h2>
+<table><tr><th>Web call</th><th>Stack</th><th>Turns</th><th>Median</th><th>Worst</th><th>Result</th></tr><tr><td>C1</td><td>standard</td><td>8</td><td>1.96 s</td><td>4.17 s</td><td>Pass*</td></tr><tr><td>C2</td><td>standard</td><td>9</td><td>2.86 s</td><td>4.60 s</td><td>Fail</td></tr><tr><td>C3</td><td>premium</td><td>10</td><td>1.70 s</td><td>5.14 s</td><td>Pass*</td></tr><tr><td>C4 (public)</td><td>premium</td><td>7</td><td>2.03 s</td><td>3.79 s</td><td>Pass*</td></tr></table>
+<p>*with problems. Standard: gpt-4.1-mini + Sarvam voice. Premium: gpt-4.1 + ElevenLabs. Delay settings lowered after C4 are <b>not re-measured</b>.</p>
+<h2>Where the time goes (C4, median per hop)</h2>
+<table><tr><th>Turn end + transcribe</th><th>LLM</th><th>Voice</th><th>Tool API</th></tr><tr><td><b>1.05 s</b></td><td>0.72 s</td><td>0.10 s</td><td>0.52–0.55 s</td></tr></table>
+<p>A spoken filler covers tool calls (0.2–0.55 s over all calls). Hop medians need not add to the turn median.</p>
+<h2>Cost per call (measured wallet)²</h2>
+<table><tr><th>Call</th><th>Length</th><th>USD</th><th>≈ ₹</th></tr><tr><td>C1, standard stack</td><td>2.8 min</td><td>$0.165</td><td>15</td></tr><tr><td>C4, premium demo stack</td><td>2.8 min</td><td>$0.323</td><td>29</td></tr><tr><td>C3, premium demo stack</td><td>3.6 min</td><td>$0.414</td><td>37</td></tr></table>
+<p>Premium (≈ ₹10/min) can cost <b>more than a human call</b>. Production plan: standard stack.</p>
+<h2>If a provider goes down</h2>
+<ul><li>STT, LLM, voice: backups configured; <b>no outage simulated</b>.</li><li>API lookup fails: one retry, then ticket. No retry on bookings or tickets.</li><li>Transfer fails: callback promised. Bolna itself has no backup.</li></ul>
+<h2>How invention is prevented</h2>
+<ul><li>No order detail before mobile + pincode match; this caller's orders only.</li><li>Dates, slots, IDs, eligibility only from tool replies; unknowns become a ticket.</li><li>Read-back, then a clear yes (“maybe” is not yes). No refund or exception promises.</li><li><b>Prompt rules only; the server does not enforce them.</b></li></ul></div><div><h2>Test results: 23 cases, 4 voice calls</h2>
+<ul><li>14 pass in text simulation on the final version; T20 (grouped digits) passes on voice.</li><li>6 passed on the previous version only; 2 partial (refund: no transfer; angry caller: two tickets), fixed, not re-run.</li><li>Text tests skip speech, voice, language switch, latency, transfer.</li></ul>
+<h2>What did not work</h2>
+<p>Number said in pieces: agent kept restarting. “Five zeros” read as 9250000301. Ticket raised without a clear yes. SMS promised that does not exist. Call did not end after “thank you”. Premium voice costs more than a human. Fixes are not all re-tested on calls.</p>
+<h2>Known limits</h2>
+<p>Mobile + pincode is weak identity (needs OTP). Words spoken over a filler can be lost. No Telegram/email: sandbox has no notify endpoint. No logged voice test of Hindi. Standard stack predates later prompt fixes.</p>
+<h2>Business case (estimates unless sourced)</h2>
+<p><b>Buyer: Head of Customer Support.</b> boAt, FY25: 34 million+ units sold in India, revenue ₹3,070 crore³, warranty expense about ₹82.6 crore⁴. Replacement claims: 4.51% of sales orders (Apr–Sep 2021, 86 third-party service centres)⁵. 76% of Indians prefer voice calls (vendor survey)⁶.</p>
+<table><tr><th>14,000 calls/month (est.)⁷</th><th>List</th><th>Volume</th></tr><tr><td>AI cost per 3.5-min call⁸</td><td>₹19</td><td>₹7</td></tr><tr><td>Human cost per call (est.)⁹</td><td>₹32</td><td>₹32</td></tr><tr><td>Today, all human, per month</td><td>₹4.48 lakh</td><td>₹4.48 lakh</td></tr><tr><td>AI on all + 30% to human (est.)</td><td>₹4.05 lakh</td><td>₹2.32 lakh</td></tr><tr><td><b>Monthly saving</b></td><td><b>₹0.43 lakh</b></td><td><b>₹2.16 lakh</b></td></tr><tr><td>Payback, ₹3 lakh setup (est.)</td><td>≈ 7 months</td><td>&lt; 2 months</td></tr></table>
+<p><b>Downside:</b> if a human call costs only ≈ ₹12 (salary only)¹⁰, the ₹19 list rate <b>does not save money</b>.</p>
+<h2>At 10,000 calls a day (plan)</h2>
+<p>Smaller model, negotiated rate, server-side guardrails, OTP, more concurrency, monitoring, evals in CI.</p>
+<h2>Pilot and ask</h2>
+<p>Week 1 read-only shadow on 5% of calls; 2 audited booking for in-warranty audio; 3 20% of warranty calls; 4 decide. <b>Go</b> only if ≥60% resolved without a human, zero bookings without a yes, zero details before verification.</p>
+<p><b>Ask:</b> order + courier API sandbox, warranty calls for 4 weeks (5%, 20% in week 3), one support lead one hour a week.</p></div></div>
+<div class="foot"><p class="links"><b>Talk to Riya</b> <a href="https://boat-riya-voice-agent.vercel.app">boat-riya-voice-agent.vercel.app</a> · <b>Code</b> <a href="https://github.com/amlanmahapatra-bit/bolna_voice_agent">github.com/amlanmahapatra-bit/bolna_voice_agent</a> · <a href="https://github.com/amlanmahapatra-bit/bolna_voice_agent/blob/main/docs/test-log.md">Log</a> · <a href="https://github.com/amlanmahapatra-bit/bolna_voice_agent/blob/main/docs/eval-set.md">Cases</a> · <a href="https://github.com/amlanmahapatra-bit/bolna_voice_agent/blob/main/docs/pitch-deck.pdf">Deck</a></p><p class="notes">¹ Bolna per-turn timing fields, summed; 23 Dec 2026; small sample.  ² ₹90/USD assumed.  ³ Outlook Business, Oct 2025 (updated DRHP).  ⁴ boAt Annual Report FY25, ₹825.77 million (mirror: drive.altiusinvestech.com).  ⁵ boAt DRHP, Jan 2022 (BSE).  ⁶ Truecaller/Kantar 2026, Business Today, n=1,000.  ⁷ 0.5% of 34M units a year, ÷12.  ⁸ bolna.ai list ₹5.52/min; ₹2/min volume, Bolna co-founder in Inc42.  ⁹ ₹37,500/month agent (caller.digital: ₹30–45k), ~1,190 five-min calls; 70% containment estimated.  ¹⁰ ₹2.40/paid min, Acefone vendor blog.</p></div></div></body></html>

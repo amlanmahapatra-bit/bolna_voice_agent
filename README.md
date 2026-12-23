@@ -33,7 +33,7 @@ flowchart LR
 | [agent/tools/](agent/tools) | Tool JSON, one file per tool |
 | [agent/config.json](agent/config.json) | Models, voices, languages, timing, fallbacks |
 | [agent/deploy.py](agent/deploy.py) | Creates or updates the agent |
-| [docs/one-pager.md](docs/one-pager.md) | Latency, cost, business case, limits |
+| [docs/one-pager.pdf](docs/one-pager.pdf) | Latency, cost, business case, limits |
 | [docs/test-log.md](docs/test-log.md) | Voice calls, what failed and the fix |
 | [docs/eval-set.md](docs/eval-set.md) | Test cases with pass rules and status |
 | [docs/pitch-deck.pdf](docs/pitch-deck.pdf) | Pitch deck |
