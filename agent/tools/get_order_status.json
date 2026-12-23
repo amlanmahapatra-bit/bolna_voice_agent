@@ -1,0 +1,27 @@
+{
+  "name": "get_order_status",
+  "description": "Call only after verify_customer succeeded, when the caller asks where an order is, or about an order that is in transit or cancelled. Use an order_id from verify_customer.",
+  "pre_call_message": "Let me check that order for you.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "Order ID from verify_customer, e.g. BOAT-482301."
+      }
+    },
+    "required": [
+      "order_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "order_id": "%(order_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/orders",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {}
+  }
+}
