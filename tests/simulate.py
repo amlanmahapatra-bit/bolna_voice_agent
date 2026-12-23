@@ -36,7 +36,7 @@ def call_tool(name, args):
     return code, text
 
 def llm(messages):
-    body = json.dumps({"model": "openai/gpt-4.1-mini", "temperature": 0.2, "max_tokens": 200, "messages": messages, "tools": SPEC})
+    body = json.dumps({"model": "openai/" + CFG["llm"]["model"].split("/")[-1], "temperature": CFG["llm"]["temperature"], "max_tokens": 200, "messages": messages, "tools": SPEC})
     text, code = curl("https://openrouter.ai/api/v1/chat/completions", ["Authorization: Bearer proxy-injected", "Content-Type: application/json"], body, "POST")
     if code != "200":
         raise RuntimeError(f"{code} {text[:300]}")
